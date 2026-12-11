@@ -1,0 +1,5 @@
+category,orders,units_sold,gross_sales,total_cost,gross_profit,profit_margin_pct,return_rate_pct
+Furniture,444,1311,327732.34,200923.14,126809.2,38.69,10.59
+Electronics,548,1635,316515.93,212838.31,103677.62,32.76,10.4
+Office Supplies,527,1530,75743.34,41383.49,34359.85,45.36,6.45
+Accessories,481,1430,51943.82,24669.92,27273.9,52.51,6.86

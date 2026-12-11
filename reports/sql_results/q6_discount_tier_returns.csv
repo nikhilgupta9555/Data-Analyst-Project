@@ -1,0 +1,5 @@
+discount_tier,orders,returned_orders,return_rate_pct,gross_sales,lost_revenue_returns
+High Discount (20%+),305,77,25.25,106709.03,28487.62
+Medium Discount (15%),236,16,6.78,77103.99,5601.5
+No Discount (0%),692,41,5.92,291444.82,22408.68
+Low Discount (1-10%),767,37,4.82,296677.59,21328.25

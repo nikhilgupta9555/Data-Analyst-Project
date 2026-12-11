@@ -1,0 +1,2 @@
+total_orders,total_units_sold,gross_sales,net_sales,returned_sales,avg_order_value,returned_orders,return_rate_pct
+2000,5906,771935.43,694109.38,77826.05,385.97,171,8.55

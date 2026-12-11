@@ -1,0 +1,6 @@
+test_case,status,details
+no_duplicate_keys,PASS,"duplicates: products=0, customers=0, sales=0"
+no_missing_required_fields,PASS,missing required field cells=0
+valid_value_ranges,PASS,"violations=0 (cost=0, list=0, qty=0, price=0, disc=0, total=0, ret=0)"
+python_total_equals_sql_total,PASS,"python_total=771935.43, sql_total=771935.43, diff=0.0000"
+fact_matches_dimensions,PASS,"orphans: product=0, customer=0, date=0"

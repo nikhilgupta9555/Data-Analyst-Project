@@ -1,0 +1,11 @@
+product_id,product_name,category,brand,orders,units_sold,gross_sales,return_rate_pct
+101,ProBook 14 Laptop,Electronics,ApexTech,62,185,126064.71,9.68
+116,Conference Table 6-Seat,Furniture,NovaHome,53,170,82666.92,9.43
+112,Standing Desk Dual Motor,Furniture,NovaHome,60,173,72425.63,10.0
+105,TabMate 11 Tablet,Electronics,ApexTech,54,169,58132.46,18.52
+111,Executive Leather Chair,Furniture,NovaHome,66,174,55104.02,7.58
+102,UltraView 27 Monitor,Electronics,ApexTech,47,145,39026.63,4.26
+110,ErgoMesh Office Chair,Furniture,NovaHome,44,142,32226.56,9.09
+114,5-Tier Modular Bookshelf,Furniture,NovaHome,59,177,26024.92,13.56
+113,Compact Writing Desk,Furniture,WorkSmart,45,131,23018.32,6.67
+115,Mobile File Pedestal,Furniture,WorkSmart,58,171,21528.78,12.07

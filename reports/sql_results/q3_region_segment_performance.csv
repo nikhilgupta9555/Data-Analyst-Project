@@ -1,0 +1,13 @@
+region,segment,orders,units_sold,gross_sales,avg_order_value,return_rate_pct
+North,Consumer,295,880,124895.04,423.37,9.49
+West,Consumer,305,904,111018.26,363.99,8.85
+West,Corporate,277,790,96069.3,346.82,11.91
+South,Consumer,195,612,78441.09,402.26,7.69
+East,Consumer,188,581,73166.38,389.18,6.91
+South,Corporate,179,510,69440.85,387.94,7.26
+North,Corporate,156,459,59270.24,379.94,7.05
+North,Home Office,143,425,58185.85,406.89,6.99
+East,Corporate,124,346,53738.05,433.37,8.06
+South,Home Office,91,265,34510.79,379.24,8.79
+West,Home Office,30,82,6896.74,229.89,10.0
+East,Home Office,17,52,6302.84,370.76,0.0

@@ -1,0 +1,36 @@
+product_id,product_name,category,subcategory,brand,unit_cost,list_price
+101,ProBook 14 Laptop,Electronics,Laptops,ApexTech,520.27,749.27
+102,UltraView 27 Monitor,Electronics,Monitors,ApexTech,189.94,298.94
+103,NoiseFree ANC Headphones,Electronics,Audio,ByteGear,78.36,149.36
+104,SoundPulse Bluetooth Speaker,Electronics,Audio,ByteGear,42.2,89.2
+105,TabMate 11 Tablet,Electronics,Tablets,ApexTech,239.59,378.59
+106,MechKey Pro Keyboard,Electronics,Peripherals,ByteGear,45.48,95.48
+107,Precision Wireless Mouse,Electronics,Peripherals,ByteGear,18.26,42.26
+108,SmartDock USB-C Hub,Electronics,Peripherals,ApexTech,30.29,69.29
+109,StreamCam 4K Webcam,Electronics,Peripherals,ByteGear,54.63,118.63
+110,ErgoMesh Office Chair,Furniture,Chairs,NovaHome,134.95,248.95
+111,Executive Leather Chair,Furniture,Chairs,NovaHome,194.87,348.87
+112,Standing Desk Dual Motor,Furniture,Desks,NovaHome,260.43,449.43
+113,Compact Writing Desk,Furniture,Desks,WorkSmart,110.14,189.14
+114,5-Tier Modular Bookshelf,Furniture,Storage,NovaHome,85.32,159.32
+115,Mobile File Pedestal,Furniture,Storage,WorkSmart,71.94,138.94
+116,Conference Table 6-Seat,Furniture,Tables,NovaHome,309.73,528.73
+117,Acoustic Desk Divider,Furniture,Partitions,WorkSmart,48.05,92.05
+118,Premium A4 Paper Box (5 Reams),Office Supplies,Paper,EcoCraft,15.56,31.56
+119,Recycled Legal Pads (12-Pack),Office Supplies,Paper,EcoCraft,11.33,24.33
+120,Heavy-Duty 3-Ring Binders (6pk),Office Supplies,Binders,WorkSmart,14.13,29.13
+121,Gel Ink Pens Box (24ct),Office Supplies,Writing,EcoCraft,8.26,19.26
+122,Dry-Erase Whiteboard Markers,Office Supplies,Writing,WorkSmart,6.85,15.85
+123,Magnetic Glass Whiteboard 48x36,Office Supplies,Boards,WorkSmart,68.47,129.47
+124,Cross-Cut Paper Shredder,Office Supplies,Machines,ApexTech,58.39,115.39
+125,Thermal Label Printer,Office Supplies,Machines,ByteGear,64.28,125.28
+126,Desk Organizer Mesh Tray,Office Supplies,Storage,EcoCraft,11.69,25.69
+127,Laptop Sleeve 14-inch,Accessories,Bags,EcoCraft,13.97,33.97
+128,Commuter Tech Backpack,Accessories,Bags,ByteGear,33.54,73.54
+129,Braided USB-C Cable 2m (3pk),Accessories,Cables,ByteGear,8.65,21.65
+130,65W GaN Fast Charger,Accessories,Power,ApexTech,19.18,44.18
+131,Surge Protector 8-Outlet,Accessories,Power,ApexTech,15.24,36.24
+132,Aluminum Laptop Riser,Accessories,Stands,NovaHome,21.47,48.47
+133,Anti-Glare Screen Filter 27,Accessories,Filters,WorkSmart,21.83,48.83
+134,Microfiber Cleaning Kit,Accessories,Care,EcoCraft,5.87,14.87
+135,Cable Management Tray Set,Accessories,Stands,NovaHome,12.97,28.97

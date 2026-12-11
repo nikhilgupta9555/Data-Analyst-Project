@@ -1,0 +1,17 @@
+category,return_reason,returned_orders,returned_revenue
+Electronics,Defective,15,11388.63
+Electronics,Late Delivery,17,10635.11
+Electronics,Customer Changed Mind,15,10543.08
+Furniture,Customer Changed Mind,15,9995.39
+Furniture,Late Delivery,13,9291.85
+Furniture,Wrong Item,9,8208.68
+Furniture,Defective,10,6102.7
+Electronics,Wrong Item,10,3017.6
+Office Supplies,Wrong Item,15,2094.63
+Office Supplies,Late Delivery,10,1414.65
+Accessories,Defective,10,1105.31
+Office Supplies,Defective,6,1009.04
+Accessories,Wrong Item,10,965.13
+Accessories,Customer Changed Mind,8,839.84
+Accessories,Late Delivery,5,744.57
+Office Supplies,Customer Changed Mind,3,469.84

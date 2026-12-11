@@ -1,0 +1,291 @@
+{
+  "summary": {
+    "total_orders": 2000,
+    "total_units_sold": 5906,
+    "gross_sales": 771935.43,
+    "net_sales": 694109.38,
+    "returned_sales": 77826.05,
+    "returned_orders": 171,
+    "return_rate_pct": 8.55,
+    "avg_order_value": 385.97,
+    "total_cost": 479814.86,
+    "gross_profit": 292120.57,
+    "profit_margin_pct": 37.84,
+    "peak_month": "2025-10",
+    "peak_month_sales": 84653.78,
+    "lowest_month": "2025-02",
+    "lowest_month_sales": 40110.44,
+    "top_region": "North",
+    "top_category": "Furniture"
+  },
+  "monthly_trend": [
+    {
+      "year_month": "2025-01",
+      "orders": 126,
+      "gross_sales": 47388.51,
+      "net_sales": 45473.17,
+      "mom_growth_pct": null
+    },
+    {
+      "year_month": "2025-02",
+      "orders": 112,
+      "gross_sales": 40110.44,
+      "net_sales": 35352.85,
+      "mom_growth_pct": -15.36
+    },
+    {
+      "year_month": "2025-03",
+      "orders": 160,
+      "gross_sales": 60632.17,
+      "net_sales": 54431.14,
+      "mom_growth_pct": 51.16
+    },
+    {
+      "year_month": "2025-04",
+      "orders": 145,
+      "gross_sales": 56175.0,
+      "net_sales": 49426.79,
+      "mom_growth_pct": -7.35
+    },
+    {
+      "year_month": "2025-05",
+      "orders": 175,
+      "gross_sales": 67798.25,
+      "net_sales": 61390.22,
+      "mom_growth_pct": 20.69
+    },
+    {
+      "year_month": "2025-06",
+      "orders": 161,
+      "gross_sales": 77613.72,
+      "net_sales": 70478.85,
+      "mom_growth_pct": 14.48
+    },
+    {
+      "year_month": "2025-07",
+      "orders": 142,
+      "gross_sales": 61344.16,
+      "net_sales": 57054.47,
+      "mom_growth_pct": -20.96
+    },
+    {
+      "year_month": "2025-08",
+      "orders": 159,
+      "gross_sales": 57300.71,
+      "net_sales": 54751.53,
+      "mom_growth_pct": -6.59
+    },
+    {
+      "year_month": "2025-09",
+      "orders": 171,
+      "gross_sales": 58439.07,
+      "net_sales": 50059.03,
+      "mom_growth_pct": 1.99
+    },
+    {
+      "year_month": "2025-10",
+      "orders": 207,
+      "gross_sales": 84653.78,
+      "net_sales": 73340.51,
+      "mom_growth_pct": 44.86
+    },
+    {
+      "year_month": "2025-11",
+      "orders": 222,
+      "gross_sales": 82479.03,
+      "net_sales": 72530.91,
+      "mom_growth_pct": -2.57
+    },
+    {
+      "year_month": "2025-12",
+      "orders": 220,
+      "gross_sales": 78000.59,
+      "net_sales": 69819.91,
+      "mom_growth_pct": -5.43
+    }
+  ],
+  "by_region": [
+    {
+      "region": "North",
+      "orders": 594,
+      "gross_sales": 242351.13,
+      "avg_order_value": 408.0,
+      "return_rate_pct": 8.25
+    },
+    {
+      "region": "West",
+      "orders": 612,
+      "gross_sales": 213984.3,
+      "avg_order_value": 349.65,
+      "return_rate_pct": 10.29
+    },
+    {
+      "region": "South",
+      "orders": 465,
+      "gross_sales": 182392.73,
+      "avg_order_value": 392.24,
+      "return_rate_pct": 7.74
+    },
+    {
+      "region": "East",
+      "orders": 329,
+      "gross_sales": 133207.27,
+      "avg_order_value": 404.89,
+      "return_rate_pct": 6.99
+    }
+  ],
+  "by_category": [
+    {
+      "category": "Furniture",
+      "orders": 444,
+      "units_sold": 1311,
+      "gross_sales": 327732.34,
+      "gross_profit": 126809.2,
+      "return_rate_pct": 10.59,
+      "profit_margin_pct": 38.69
+    },
+    {
+      "category": "Electronics",
+      "orders": 548,
+      "units_sold": 1635,
+      "gross_sales": 316515.93,
+      "gross_profit": 103677.62,
+      "return_rate_pct": 10.4,
+      "profit_margin_pct": 32.76
+    },
+    {
+      "category": "Office Supplies",
+      "orders": 527,
+      "units_sold": 1530,
+      "gross_sales": 75743.34,
+      "gross_profit": 34359.85,
+      "return_rate_pct": 6.45,
+      "profit_margin_pct": 45.36
+    },
+    {
+      "category": "Accessories",
+      "orders": 481,
+      "units_sold": 1430,
+      "gross_sales": 51943.82,
+      "gross_profit": 27273.9,
+      "return_rate_pct": 6.86,
+      "profit_margin_pct": 52.51
+    }
+  ],
+  "by_discount_tier": [
+    {
+      "discount_tier": "No Discount (0%)",
+      "orders": 692,
+      "returned_orders": 41,
+      "return_rate_pct": 5.92,
+      "gross_sales": 291444.82,
+      "lost_revenue_returns": 22408.68
+    },
+    {
+      "discount_tier": "Low (1-10%)",
+      "orders": 767,
+      "returned_orders": 37,
+      "return_rate_pct": 4.82,
+      "gross_sales": 296677.59,
+      "lost_revenue_returns": 21328.25
+    },
+    {
+      "discount_tier": "Medium (15%)",
+      "orders": 236,
+      "returned_orders": 16,
+      "return_rate_pct": 6.78,
+      "gross_sales": 77103.99,
+      "lost_revenue_returns": 5601.5
+    },
+    {
+      "discount_tier": "High (20%+)",
+      "orders": 305,
+      "returned_orders": 77,
+      "return_rate_pct": 25.25,
+      "gross_sales": 106709.03,
+      "lost_revenue_returns": 28487.62
+    }
+  ],
+  "top_10_products": [
+    {
+      "product_id": 101,
+      "product_name": "ProBook 14 Laptop",
+      "category": "Electronics",
+      "orders": 62,
+      "units_sold": 185,
+      "gross_sales": 126064.71
+    },
+    {
+      "product_id": 116,
+      "product_name": "Conference Table 6-Seat",
+      "category": "Furniture",
+      "orders": 53,
+      "units_sold": 170,
+      "gross_sales": 82666.92
+    },
+    {
+      "product_id": 112,
+      "product_name": "Standing Desk Dual Motor",
+      "category": "Furniture",
+      "orders": 60,
+      "units_sold": 173,
+      "gross_sales": 72425.63
+    },
+    {
+      "product_id": 105,
+      "product_name": "TabMate 11 Tablet",
+      "category": "Electronics",
+      "orders": 54,
+      "units_sold": 169,
+      "gross_sales": 58132.46
+    },
+    {
+      "product_id": 111,
+      "product_name": "Executive Leather Chair",
+      "category": "Furniture",
+      "orders": 66,
+      "units_sold": 174,
+      "gross_sales": 55104.02
+    },
+    {
+      "product_id": 102,
+      "product_name": "UltraView 27 Monitor",
+      "category": "Electronics",
+      "orders": 47,
+      "units_sold": 145,
+      "gross_sales": 39026.63
+    },
+    {
+      "product_id": 110,
+      "product_name": "ErgoMesh Office Chair",
+      "category": "Furniture",
+      "orders": 44,
+      "units_sold": 142,
+      "gross_sales": 32226.56
+    },
+    {
+      "product_id": 114,
+      "product_name": "5-Tier Modular Bookshelf",
+      "category": "Furniture",
+      "orders": 59,
+      "units_sold": 177,
+      "gross_sales": 26024.92
+    },
+    {
+      "product_id": 113,
+      "product_name": "Compact Writing Desk",
+      "category": "Furniture",
+      "orders": 45,
+      "units_sold": 131,
+      "gross_sales": 23018.32
+    },
+    {
+      "product_id": 115,
+      "product_name": "Mobile File Pedestal",
+      "category": "Furniture",
+      "orders": 58,
+      "units_sold": 171,
+      "gross_sales": 21528.78
+    }
+  ]
+}

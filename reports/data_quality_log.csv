@@ -1,0 +1,16 @@
+issue,rule_applied,rows_affected
+products.csv: Duplicate product_id rows,Removed duplicate product_id rows keeping the first occurrence (no silent drops).,2
+products.csv: Inconsistent text whitespace/casing in category or brand,Trimmed surrounding whitespace and normalized canonical title/brand casing.,2
+products.csv: Negative or non-positive unit_cost,Converted negative unit_cost sign errors to positive absolute values.,2
+customers.csv: Duplicate customer_id rows,Removed duplicate customer_id rows keeping the first occurrence.,3
+customers.csv: Inconsistent text casing/whitespace in region or segment,Stripped whitespace and standardized region and segment to Title Case.,3
+customers.csv: Missing city values,Imputed missing customer city using the modal city of the customer's region.,3
+sales.csv: Duplicate sale_id rows,Removed duplicate sale_id rows keeping the first occurrence.,15
+sales.csv: Non-ISO DD/MM/YYYY order_date format,Parsed slash-delimited DD/MM/YYYY strings into standard ISO YYYY-MM-DD dates.,10
+sales.csv: Missing order_date values,Imputed missing order_date values by forward-filling chronologically by sale_id.,12
+sales.csv: Non-positive quantity (<= 0),Converted negative quantities via abs() and replaced zero quantities with 1.,8
+sales.csv: Non-positive or missing unit_price,Replaced non-positive unit_price values with the product's catalog list_price.,6
+sales.csv: Missing discount_pct values,Filled missing discount_pct entries with 0.0 (no discount).,10
+sales.csv: Out-of-range discount_pct (< 0 or > 0.80),"Reset negative discounts to 0.0 and rescaled/capped out-of-bounds discounts within [0, 0.50].",8
+sales.csv: Missing or mismatched total_amount,"Recomputed total_amount as round(quantity * unit_price * (1 - discount_pct), 2).",25
+sales.csv: Inconsistent whitespace/casing in return_reason,Trimmed whitespace and applied Title Case to return_reason for returned orders.,5
