@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Performance Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Controls -->
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard controls">
+      <div class="sidebar-header">
+        <div class="brand-badge">SP</div>
+        <div>
+          <h2 class="sidebar-brand">Analytics Controls</h2>
+          <p class="sidebar-subtitle">Star-Schema Retail Warehouse</p>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Close sidebar">
+          &times;
+        </button>
+      </div>
+
+      <!-- 1. Data Source -->
+      <section class="control-section">
+        <h3 class="section-heading">1. Data Source</h3>
+        <div class="radio-stack" role="radiogroup" aria-label="Choose dataset mode">
+          <label class="radio-option">
+            <input type="radio" name="sourceMode" value="warehouse" checked>
+            <span>Default Warehouse (data/clean/)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="sourceMode" value="upload">
+            <span>Upload Custom CSV</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="sourceMode" value="synthetic">
+            <span>Live Synthetic Generator</span>
+          </label>
+        </div>
+
+        <!-- Upload CSV Panel -->
+        <div id="uploadControls" class="sub-panel hidden">
+          <label class="field-label" for="csvFileInput">Upload a retail sales CSV</label>
+          <input id="csvFileInput" class="file-input" type="file" accept=".csv,text/csv">
+          <p class="help-text">Auto-cleans duplicates, dates, prices, discounts, and totals in-browser.</p>
+        </div>
+
+        <!-- Live Synthetic Generator Panel -->
+        <div id="syntheticControls" class="sub-panel hidden">
+          <div class="field-group">
+            <label class="field-label" for="seedInput">Random Seed</label>
+            <input id="seedInput" class="text-input" type="number" min="1" max="99999" step="1" value="42">
+          </div>
+          <div class="field-group">
+            <div class="slider-header">
+              <label class="field-label" for="ordersSlider">Number of Orders</label>
+              <span id="ordersValue" class="value-pill">2,000</span>
+            </div>
+            <input id="ordersSlider" class="range-input" type="range" min="200" max="5000" step="200" value="2000">
+          </div>
+          <button id="regenerateBtn" class="btn btn-secondary btn-full" type="button">
+            Regenerate Dataset
+          </button>
+        </div>
+      </section>
+
+      <hr class="sidebar-divider">
+
+      <!-- 2. Dynamic Filters -->
+      <section class="control-section" id="filtersSection">
+        <div class="section-header-row">
+          <h3 class="section-heading">2. Dynamic Filters</h3>
+          <button id="resetFiltersBtn" class="link-btn" type="button">Reset all</button>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Order Date Range</label>
+          <div class="date-range-grid">
+            <div>
+              <span class="mini-label">From</span>
+              <input id="startDateInput" class="text-input" type="date">
+            </div>
+            <div>
+              <span class="mini-label">To</span>
+              <input id="endDateInput" class="text-input" type="date">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group" data-filter-group="region">
+          <div class="filter-label-row">
+            <span class="field-label">Region</span>
+            <button class="mini-action" type="button" data-select-all="region">All</button>
+          </div>
+          <div id="regionFilters" class="checkbox-group"></div>
+        </div>
+
+        <div class="field-group" data-filter-group="category">
+          <div class="filter-label-row">
+            <span class="field-label">Product Category</span>
+            <button class="mini-action" type="button" data-select-all="category">All</button>
+          </div>
+          <div id="categoryFilters" class="checkbox-group"></div>
+        </div>
+
+        <div class="field-group" data-filter-group="segment">
+          <div class="filter-label-row">
+            <span class="field-label">Customer Segment</span>
+            <button class="mini-action" type="button" data-select-all="segment">All</button>
+          </div>
+          <div id="segmentFilters" class="checkbox-group"></div>
+        </div>
+
+        <div class="field-group" data-filter-group="discountTier">
+          <div class="filter-label-row">
+            <span class="field-label">Discount Tier</span>
+            <button class="mini-action" type="button" data-select-all="discountTier">All</button>
+          </div>
+          <div id="discountTierFilters" class="checkbox-group"></div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Return Status</span>
+          <div class="segmented-control" role="radiogroup" aria-label="Return Status">
+            <label class="segment-option">
+              <input type="radio" name="returnStatus" value="all" checked>
+              <span>All Orders</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="returnStatus" value="kept">
+              <span>Kept Only</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="returnStatus" value="returned">
+              <span>Returned Only</span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <header class="page-header">
+        <div class="page-title-row">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" type="button" aria-label="Open filters sidebar">
+            &#9776;
+          </button>
+          <div>
+            <h1>Sales Performance Dashboard</h1>
+            <p id="dataCaption" class="data-caption">Loading warehouse dataset...</p>
+          </div>
+        </div>
+      </header>
+
+      <div id="statusBanner" class="status-banner hidden" role="status"></div>
+
+      <div id="dashboardBody">
+        <!-- 4 Dynamic KPI Tiles -->
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card">
+            <span class="kpi-label">Gross Sales</span>
+            <strong id="kpiGrossSales" class="kpi-value">$0.00</strong>
+            <span id="kpiGrossDelta" class="kpi-delta neutral">0 orders | 0 units</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Net Sales (Excl. Returns)</span>
+            <strong id="kpiNetSales" class="kpi-value">$0.00</strong>
+            <span id="kpiNetDelta" class="kpi-delta positive">Profit Margin: 0.00%</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Average Order Value</span>
+            <strong id="kpiAov" class="kpi-value">$0.00</strong>
+            <span id="kpiAovDelta" class="kpi-delta neutral">Gross Profit: $0.00</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Return Rate</span>
+            <strong id="kpiReturnRate" class="kpi-value">0.00%</strong>
+            <span id="kpiReturnDelta" class="kpi-delta negative">0 returned orders</span>
+          </article>
+        </section>
+
+        <!-- Tabs Navigation -->
+        <nav class="tabs-nav" role="tablist" aria-label="Dashboard sections">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="overview">
+            Overview &amp; Dynamic Breakdown
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="products">
+            Top Products &amp; Margin
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="returns">
+            Returns &amp; What-If Simulator
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="data">
+            Data Quality &amp; Explorer
+          </button>
+        </nav>
+
+        <!-- Tab 1: Overview & Dynamic Breakdown -->
+        <section id="tab-overview" class="tab-panel active" role="tabpanel">
+          <div class="two-col-grid">
+            <article class="chart-card">
+              <div class="card-header">
+                <h3>1. Monthly Sales Trend (Interactive)</h3>
+                <div class="legend-row">
+                  <span class="legend-item"><i class="swatch swatch-primary"></i>Gross Sales</span>
+                  <span class="legend-item"><i class="swatch swatch-success"></i>Net Sales</span>
+                </div>
+              </div>
+              <div id="monthlyTrendChart" class="chart-container"></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="card-header">
+                <h3>2. Dynamic Dimension &amp; Metric Explorer</h3>
+              </div>
+              <div class="selector-grid">
+                <div class="field-group">
+                  <label class="field-label" for="groupBySelect">Group By</label>
+                  <select id="groupBySelect" class="select-input">
+                    <option value="region" selected>region</option>
+                    <option value="category">category</option>
+                    <option value="subcategory">subcategory</option>
+                    <option value="brand">brand</option>
+                    <option value="segment">segment</option>
+                    <option value="city">city</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="metricSelect">Metric</label>
+                  <select id="metricSelect" class="select-input">
+                    <option value="gross_sales" selected>Gross Sales ($)</option>
+                    <option value="net_sales">Net Sales ($)</option>
+                    <option value="gross_profit">Gross Profit ($)</option>
+                    <option value="orders">Orders</option>
+                    <option value="return_rate_pct">Return Rate (%)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="dimensionExplorerChart" class="chart-container"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tab 2: Top Products & Margin -->
+        <section id="tab-products" class="tab-panel" role="tabpanel">
+          <article class="chart-card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Top Products by Gross Sales</h3>
+                <p class="card-subtitle">Hover bars for gross profit, unit volume, and return rate details.</p>
+              </div>
+              <div class="inline-slider-control">
+                <label class="field-label" for="topNSlider">
+                  Show Top N Products: <strong id="topNValue">10</strong>
+                </label>
+                <input id="topNSlider" class="range-input" type="range" min="5" max="25" step="1" value="10">
+              </div>
+            </div>
+            <div id="productCategoryLegend" class="legend-row legend-wrap"></div>
+            <div id="topProductsChart" class="chart-container"></div>
+          </article>
+        </section>
+
+        <!-- Tab 3: Returns & What-If Simulator -->
+        <section id="tab-returns" class="tab-panel" role="tabpanel">
+          <article class="chart-card">
+            <div class="card-header">
+              <h3>3. Problem Area: Return Rate (%) &amp; Lost Revenue by Discount Tier</h3>
+            </div>
+            <div id="discountTierChart" class="chart-container"></div>
+          </article>
+
+          <article class="chart-card simulator-card">
+            <div class="card-header">
+              <div>
+                <h3>What-If Simulator: Impact of Capping Deep Discounts</h3>
+                <p class="card-subtitle">Simulate capping high discounts to estimate recoverable revenue from reduced returns.</p>
+              </div>
+            </div>
+            <div class="two-col-grid simulator-sliders">
+              <div class="field-group">
+                <div class="slider-header">
+                  <label class="field-label" for="discountCapSlider">Simulate Discount Cap (%)</label>
+                  <span id="discountCapValue" class="value-pill">15%</span>
+                </div>
+                <input id="discountCapSlider" class="range-input" type="range" min="5" max="25" step="5" value="15">
+              </div>
+              <div class="field-group">
+                <div class="slider-header">
+                  <label class="field-label" for="targetReturnSlider">Expected Return Rate at Cap (%)</label>
+                  <span id="targetReturnValue" class="value-pill">6.8%</span>
+                </div>
+                <input id="targetReturnSlider" class="range-input" type="range" min="3.0" max="15.0" step="0.2" value="6.8">
+              </div>
+            </div>
+
+            <div class="sim-kpi-grid">
+              <div class="sim-kpi">
+                <span class="kpi-label">Affected High-Discount Orders</span>
+                <strong id="simAffectedOrders" class="kpi-value">0</strong>
+              </div>
+              <div class="sim-kpi">
+                <span class="kpi-label">Current Lost Revenue (Affected)</span>
+                <strong id="simActualLost" class="kpi-value">$0.00</strong>
+              </div>
+              <div class="sim-kpi highlight">
+                <span class="kpi-label">Projected Revenue Recovered</span>
+                <strong id="simRecoveredRev" class="kpi-value">$0.00</strong>
+                <span id="simRecoveredDelta" class="kpi-delta positive">+0.00% Net Sales</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Tab 4: Data Quality & Explorer -->
+        <section id="tab-data" class="tab-panel" role="tabpanel">
+          <article class="chart-card">
+            <div class="card-header">
+              <div>
+                <h3>Live Data Quality Audit Log</h3>
+                <p class="card-subtitle">Every deduplication and repair rule applied before KPI computation.</p>
+              </div>
+              <button id="downloadLogBtn" class="btn btn-secondary" type="button">
+                Download Data Quality Log (CSV)
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table id="qualityLogTable" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Issue</th>
+                    <th>Rule Applied</th>
+                    <th class="num-col">Rows Affected</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Filtered Transactions Explorer</h3>
+                <p id="explorerCount" class="card-subtitle">Showing 0 rows</p>
+              </div>
+              <div class="explorer-actions">
+                <input
+                  id="searchInput"
+                  class="text-input search-input"
+                  type="search"
+                  placeholder="Search product, customer, city, or return reason..."
+                  aria-label="Search transactions"
+                >
+                <button id="downloadFilteredBtn" class="btn btn-primary" type="button">
+                  Download Filtered Data (CSV)
+                </button>
+              </div>
+            </div>
+            <div class="table-wrapper tall-table">
+              <table id="transactionsTable" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sale ID</th>
+                    <th>Order Date</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Customer</th>
+                    <th>Region</th>
+                    <th>City</th>
+                    <th>Segment</th>
+                    <th class="num-col">Qty</th>
+                    <th class="num-col">Unit Price</th>
+                    <th class="num-col">Discount</th>
+                    <th class="num-col">Total</th>
+                    <th class="num-col">Profit</th>
+                    <th>Returned</th>
+                    <th>Return Reason</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Interactive Tooltip -->
+  <div id="chartTooltip" class="chart-tooltip hidden" role="tooltip"></div>
+</body>
+</html>

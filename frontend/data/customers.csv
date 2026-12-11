@@ -1,0 +1,121 @@
+customer_id,customer_name,region,city,segment
+1001,Aarav Sharma,North,Jaipur,Consumer
+1002,Ananya Sharma,North,Delhi,Corporate
+1003,Rohan Sharma,South,Bengaluru,Corporate
+1004,Priya Patel,South,Kochi,Home Office
+1005,Vikram Patel,West,Surat,Consumer
+1006,Sneha Patel,East,Kolkata,Consumer
+1007,Karan Verma,North,Lucknow,Corporate
+1008,Meera Verma,East,Kolkata,Corporate
+1009,Arjun Verma,West,Ahmedabad,Corporate
+1010,Divya Nair,North,Jaipur,Consumer
+1011,Siddharth Nair,East,Patna,Corporate
+1012,Neha Nair,West,Pune,Corporate
+1013,Rahul Iyer,North,Kolkata,Consumer
+1014,Pooja Iyer,North,Chandigarh,Consumer
+1015,Aditya Iyer,North,Jaipur,Home Office
+1016,Kavya Mehta,North,Jaipur,Consumer
+1017,Nikhil Mehta,South,Kochi,Corporate
+1018,Ishita Mehta,East,Bhubaneswar,Corporate
+1019,Varun Gupta,East,Bhubaneswar,Corporate
+1020,Ritu Gupta,North,Jaipur,Consumer
+1021,Aarav Gupta,North,Lucknow,Consumer
+1022,Ananya Reddy,North,Chandigarh,Corporate
+1023,Rohan Reddy,North,Jaipur,Consumer
+1024,Priya Reddy,South,Hyderabad,Consumer
+1025,Vikram Kulkarni,East,Patna,Consumer
+1026,Sneha Kulkarni,North,Jaipur,Home Office
+1027,Karan Kulkarni,West,Pune,Consumer
+1028,Meera Joshi,West,Ahmedabad,Corporate
+1029,Arjun Joshi,West,Surat,Consumer
+1030,Divya Joshi,North,Jaipur,Home Office
+1031,Siddharth Rao,South,Hyderabad,Consumer
+1032,Neha Rao,East,Kolkata,Consumer
+1033,Rahul Rao,West,Mumbai,Corporate
+1034,Pooja Das,South,Kochi,Corporate
+1035,Aditya Das,East,Kolkata,Consumer
+1036,Kavya Das,South,Hyderabad,Consumer
+1037,Nikhil Sharma,South,Bengaluru,Consumer
+1038,Ishita Sharma,North,Jaipur,Corporate
+1039,Varun Sharma,North,Jaipur,Corporate
+1040,Ritu Patel,South,Kochi,Corporate
+1041,Aarav Patel,North,Delhi,Consumer
+1042,Ananya Patel,West,Surat,Consumer
+1043,Rohan Verma,South,Hyderabad,Home Office
+1044,Priya Verma,East,Bhubaneswar,Consumer
+1045,Vikram Verma,West,Kochi,Corporate
+1046,Sneha Nair,South,Chennai,Consumer
+1047,Karan Nair,West,Mumbai,Consumer
+1048,Meera Nair,East,Guwahati,Consumer
+1049,Arjun Iyer,East,Kolkata,Corporate
+1050,Divya Iyer,West,Pune,Corporate
+1051,Siddharth Iyer,North,Chandigarh,Consumer
+1052,Neha Mehta,North,Lucknow,Corporate
+1053,Rahul Mehta,South,Chennai,Corporate
+1054,Pooja Mehta,South,Kochi,Home Office
+1055,Aditya Gupta,South,Hyderabad,Consumer
+1056,Kavya Gupta,West,Ahmedabad,Consumer
+1057,Nikhil Gupta,North,Jaipur,Home Office
+1058,Ishita Reddy,West,Pune,Corporate
+1059,Varun Reddy,West,Mumbai,Corporate
+1060,Ritu Reddy,South,Kochi,Corporate
+1061,Aarav Kulkarni,East,Bhubaneswar,Consumer
+1062,Ananya Kulkarni,West,Pune,Consumer
+1063,Rohan Kulkarni,West,Surat,Consumer
+1064,Priya Joshi,West,Mumbai,Consumer
+1065,Vikram Joshi,North,Jaipur,Home Office
+1066,Sneha Joshi,North,Chandigarh,Consumer
+1067,Karan Rao,West,Pune,Corporate
+1068,Meera Rao,North,Lucknow,Consumer
+1069,Arjun Rao,North,Jaipur,Corporate
+1070,Divya Das,North,Delhi,Corporate
+1071,Siddharth Das,East,Guwahati,Consumer
+1072,Neha Das,West,Ahmedabad,Corporate
+1073,Rahul Sharma,West,Surat,Consumer
+1074,Pooja Sharma,West,Mumbai,Consumer
+1075,Aditya Sharma,South,Bengaluru,Corporate
+1076,Kavya Patel,West,Pune,Consumer
+1077,Nikhil Patel,West,Pune,Corporate
+1078,Ishita Patel,East,Kolkata,Consumer
+1079,Varun Verma,North,Chandigarh,Home Office
+1080,Ritu Verma,East,Bhubaneswar,Home Office
+1081,Aarav Verma,West,Pune,Corporate
+1082,Ananya Nair,North,Jaipur,Consumer
+1083,Rohan Nair,West,Pune,Consumer
+1084,Priya Nair,South,Kochi,Corporate
+1085,Vikram Iyer,West,Surat,Consumer
+1086,Sneha Iyer,South,Hyderabad,Consumer
+1087,Karan Iyer,East,Guwahati,Consumer
+1088,Meera Mehta,South,Kochi,Consumer
+1089,Arjun Mehta,West,Surat,Corporate
+1090,Divya Mehta,North,Lucknow,Corporate
+1091,Siddharth Gupta,North,Delhi,Consumer
+1092,Neha Gupta,North,Lucknow,Home Office
+1093,Rahul Gupta,North,Delhi,Consumer
+1094,Pooja Reddy,North,Jaipur,Consumer
+1095,Aditya Reddy,North,Delhi,Consumer
+1096,Kavya Reddy,East,Kolkata,Corporate
+1097,Nikhil Kulkarni,South,Kochi,Corporate
+1098,Ishita Kulkarni,West,Pune,Home Office
+1099,Varun Kulkarni,North,Jaipur,Consumer
+1100,Ritu Joshi,South,Bengaluru,Corporate
+1101,Aarav Joshi,South,Chennai,Consumer
+1102,Ananya Joshi,South,Bengaluru,Consumer
+1103,Rohan Rao,West,Mumbai,Home Office
+1104,Priya Rao,North,Delhi,Home Office
+1105,Vikram Rao,West,Mumbai,Corporate
+1106,Sneha Das,West,Surat,Corporate
+1107,Karan Das,West,Ahmedabad,Corporate
+1108,Meera Das,South,Bengaluru,Home Office
+1109,Arjun Sharma,South,Kochi,Corporate
+1110,Divya Sharma,South,Chennai,Consumer
+1111,Siddharth Sharma,South,Bengaluru,Consumer
+1112,Neha Patel,South,Chennai,Consumer
+1113,Rahul Patel,South,Chennai,Corporate
+1114,Pooja Patel,South,Chennai,Home Office
+1115,Aditya Verma,West,Surat,Consumer
+1116,Kavya Verma,South,Chennai,Home Office
+1117,Nikhil Verma,East,Kolkata,Corporate
+1118,Ishita Nair,East,Guwahati,Consumer
+1119,Varun Nair,West,Mumbai,Corporate
+1120,Ritu Nair,West,Mumbai,Consumer
