@@ -19,7 +19,7 @@ Injected Data-Quality Problems:
 
 from __future__ import annotations
 
-import os
+import argparse
 from pathlib import Path
 import random
 import numpy as np
@@ -157,9 +157,9 @@ def build_customers(rng: np.random.Generator) -> pd.DataFrame:
 
 
 def build_sales(
-    products: pd.DataFrame, customers: pd.DataFrame, rng: np.random.Generator
+    products: pd.DataFrame, customers: pd.DataFrame, rng: np.random.Generator, n_orders: int = 2000
 ) -> pd.DataFrame:
-    """Create 2,000 sales transactions across Jan-Dec 2025 with injected quality issues."""
+    """Create n_orders sales transactions across Jan-Dec 2025 with injected quality issues."""
     # Deduplicate clean lookup for generating valid baseline orders
     prod_clean = products.drop_duplicates(subset=["product_id"]).copy()
     prod_clean["unit_cost"] = prod_clean["unit_cost"].abs()
@@ -180,7 +180,7 @@ def build_sales(
     return_reasons = ["Defective", "Late Delivery", "Wrong Item", "Customer Changed Mind"]
 
     rows = []
-    for i in range(2000):
+    for i in range(n_orders):
         sale_id = 10001 + i
         month = int(rng.choice(np.arange(1, 13), p=month_weights))
         max_day = 28 if month == 2 else (30 if month in {4, 6, 9, 11} else 31)
@@ -227,34 +227,56 @@ def build_sales(
 
     df = pd.DataFrame(rows)
 
-    # 1. Missing order_date (12 rows) & inconsistent DD/MM/YYYY date format (10 rows)
-    missing_date_idx = [15, 110, 245, 412, 590, 733, 910, 1120, 1345, 1520, 1740, 1905]
-    df.loc[missing_date_idx, "order_date"] = np.nan
+    def valid_idx(indices: list[int]) -> list[int]:
+        return [i for i in indices if i < len(df)]
 
-    slash_date_idx = [25, 140, 310, 480, 650, 820, 1040, 1260, 1490, 1810]
+    # 1. Missing order_date (12 rows) & inconsistent DD/MM/YYYY date format (10 rows)
+    missing_date_idx = valid_idx([15, 110, 245, 412, 590, 733, 910, 1120, 1345, 1520, 1740, 1905])
+    if missing_date_idx:
+        df.loc[missing_date_idx, "order_date"] = np.nan
+
+    slash_date_idx = valid_idx([25, 140, 310, 480, 650, 820, 1040, 1260, 1490, 1810])
     for idx in slash_date_idx:
         parts = str(df.loc[idx, "order_date"]).split("-")
-        df.loc[idx, "order_date"] = f"{parts[2]}/{parts[1]}/{parts[0]}"
+        if len(parts) == 3:
+            df.loc[idx, "order_date"] = f"{parts[2]}/{parts[1]}/{parts[0]}"
 
     # 2. Missing discount_pct (10 rows)
-    missing_disc_idx = [40, 185, 355, 525, 705, 885, 1065, 1285, 1565, 1845]
-    df.loc[missing_disc_idx, "discount_pct"] = np.nan
+    missing_disc_idx = valid_idx([40, 185, 355, 525, 705, 885, 1065, 1285, 1565, 1845])
+    if missing_disc_idx:
+        df.loc[missing_disc_idx, "discount_pct"] = np.nan
 
     # 3. Invalid quantity <= 0 (8 rows: 5 negative, 3 zero)
-    df.loc[[55, 220, 460, 890, 1320], "quantity"] = -df.loc[[55, 220, 460, 890, 1320], "quantity"]
-    df.loc[[610, 1150, 1680], "quantity"] = 0
+    neg_qty_idx = valid_idx([55, 220, 460, 890, 1320])
+    if neg_qty_idx:
+        df.loc[neg_qty_idx, "quantity"] = -df.loc[neg_qty_idx, "quantity"]
+    zero_qty_idx = valid_idx([610, 1150, 1680])
+    if zero_qty_idx:
+        df.loc[zero_qty_idx, "quantity"] = 0
 
     # 4. Invalid unit_price <= 0 (6 rows: 4 negative, 2 zero)
-    df.loc[[75, 390, 940, 1420], "unit_price"] = -df.loc[[75, 390, 940, 1420], "unit_price"]
-    df.loc[[710, 1590], "unit_price"] = 0.0
+    neg_price_idx = valid_idx([75, 390, 940, 1420])
+    if neg_price_idx:
+        df.loc[neg_price_idx, "unit_price"] = -df.loc[neg_price_idx, "unit_price"]
+    zero_price_idx = valid_idx([710, 1590])
+    if zero_price_idx:
+        df.loc[zero_price_idx, "unit_price"] = 0.0
 
     # 5. Out-of-range discount_pct (8 rows: 4 negative, 4 > 0.80 e.g. percentage entered as 15 instead of 0.15)
-    df.loc[[95, 430, 1020, 1610], "discount_pct"] = -0.10
-    df.loc[[160, 570, 1180, 1770], "discount_pct"] = 1.50
+    neg_disc_idx = valid_idx([95, 430, 1020, 1610])
+    if neg_disc_idx:
+        df.loc[neg_disc_idx, "discount_pct"] = -0.10
+    high_disc_idx = valid_idx([160, 570, 1180, 1770])
+    if high_disc_idx:
+        df.loc[high_disc_idx, "discount_pct"] = 1.50
 
     # 6. Missing or mismatched total_amount (6 missing, 6 stale/mismatched)
-    df.loc[[125, 510, 980, 1390, 1640, 1950], "total_amount"] = np.nan
-    df.loc[[205, 675, 1105, 1475, 1715, 1985], "total_amount"] = 9999.99
+    na_amt_idx = valid_idx([125, 510, 980, 1390, 1640, 1950])
+    if na_amt_idx:
+        df.loc[na_amt_idx, "total_amount"] = np.nan
+    bad_amt_idx = valid_idx([205, 675, 1105, 1475, 1715, 1985])
+    if bad_amt_idx:
+        df.loc[bad_amt_idx, "total_amount"] = 9999.99
 
     # 7. Inconsistent return_reason text on returned items (first 5 returned rows)
     ret_indices = df.index[df["is_returned"] == 1].tolist()[:5]
@@ -262,26 +284,40 @@ def build_sales(
         val = str(df.loc[idx, "return_reason"])
         df.loc[idx, "return_reason"] = f"  {val.lower()} " if i % 2 == 0 else val.upper()
 
-    # 8. Inject 15 duplicate sales rows
-    dup_indices = list(range(10, 151, 10))  # 15 rows
-    df = pd.concat([df, df.iloc[dup_indices]], ignore_index=True)
+    # 8. Inject duplicate sales rows
+    dup_indices = valid_idx(list(range(10, 151, 10)))
+    if dup_indices:
+        df = pd.concat([df, df.iloc[dup_indices]], ignore_index=True)
     return df
 
 
-def main() -> None:
-    random.seed(SEED)
-    rng = np.random.default_rng(SEED)
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+def generate_dataset(seed: int = SEED, n_orders: int = 2000, write_files: bool = True) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Generate raw products, customers, and sales DataFrames for any seed and order count."""
+    random.seed(seed)
+    rng = np.random.default_rng(seed)
 
     products_df = build_products(rng)
     customers_df = build_customers(rng)
-    sales_df = build_sales(products_df, customers_df, rng)
+    sales_df = build_sales(products_df, customers_df, rng, n_orders=n_orders)
 
-    products_df.to_csv(RAW_DIR / "products.csv", index=False)
-    customers_df.to_csv(RAW_DIR / "customers.csv", index=False)
-    sales_df.to_csv(RAW_DIR / "sales.csv", index=False)
+    if write_files:
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        products_df.to_csv(RAW_DIR / "products.csv", index=False)
+        customers_df.to_csv(RAW_DIR / "customers.csv", index=False)
+        sales_df.to_csv(RAW_DIR / "sales.csv", index=False)
 
-    print(f"Generated raw datasets in {RAW_DIR} with seed={SEED}:")
+    return products_df, customers_df, sales_df
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate synthetic retail sales CSVs into data/raw/.")
+    parser.add_argument("--seed", type=int, default=SEED, help="Random seed (default: 42)")
+    parser.add_argument("--orders", type=int, default=2000, help="Number of unique sales orders (default: 2000)")
+    args = parser.parse_args()
+
+    products_df, customers_df, sales_df = generate_dataset(seed=args.seed, n_orders=args.orders, write_files=True)
+
+    print(f"Generated raw datasets in {RAW_DIR} with seed={args.seed}, n_orders={args.orders}:")
     print(f"  products.csv : {len(products_df)} rows")
     print(f"  customers.csv: {len(customers_df)} rows")
     print(f"  sales.csv    : {len(sales_df)} rows")

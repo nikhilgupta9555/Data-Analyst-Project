@@ -249,25 +249,134 @@ def clean_sales(
     return df
 
 
+def clean_all_tables(
+    raw_products: pd.DataFrame, raw_customers: pd.DataFrame, raw_sales: pd.DataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Clean raw products, customers, and sales DataFrames and return cleaned DataFrames + quality log."""
+    log_rows: list[dict] = []
+    products_clean = clean_products(raw_products, log_rows)
+    customers_clean = clean_customers(raw_customers, log_rows)
+    sales_clean = clean_sales(raw_sales, products_clean, log_rows)
+    log_df = pd.DataFrame(log_rows, columns=["issue", "rule_applied", "rows_affected"])
+    return products_clean, customers_clean, sales_clean, log_df
+
+
+def clean_flat_uploaded_csv(raw_df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Clean an arbitrary uploaded flat retail sales CSV and emit an audit log."""
+    df = raw_df.copy()
+    log_rows: list[dict] = []
+
+    # Normalize column names
+    df.columns = [str(c).strip().lower().replace(" ", "_") for c in df.columns]
+    if "date" in df.columns and "order_date" not in df.columns:
+        df = df.rename(columns={"date": "order_date"})
+    if "price" in df.columns and "unit_price" not in df.columns:
+        df = df.rename(columns={"price": "unit_price"})
+
+    # Deduplicate by primary key if present
+    pk = next((c for c in ["sale_id", "order_id", "transaction_id"] if c in df.columns), None)
+    if pk:
+        dup_mask = df.duplicated(subset=[pk], keep="first")
+        df = df.loc[~dup_mask].reset_index(drop=True)
+        add_log(log_rows, f"Uploaded CSV: Duplicate {pk} rows", f"Removed duplicate {pk} keeping first row.", int(dup_mask.sum()))
+    else:
+        df["sale_id"] = range(10001, 10001 + len(df))
+
+    # Parse dates flexibly
+    if "order_date" not in df.columns:
+        df["order_date"] = "2025-01-01"
+    parsed = pd.to_datetime(df["order_date"], format="mixed", dayfirst=True, errors="coerce")
+    bad_dates = int(parsed.isna().sum())
+    parsed = parsed.ffill().bfill().fillna(pd.Timestamp("2025-01-01"))
+    df["order_date"] = parsed.dt.strftime("%Y-%m-%d")
+    add_log(log_rows, "Uploaded CSV: Missing or unparsed order_date", "Parsed dates flexibly and imputed missing dates via ffill/bfill.", bad_dates)
+
+    # Numeric defaults and repairs
+    if "quantity" not in df.columns:
+        df["quantity"] = 1
+    df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce").fillna(1)
+    bad_qty = int((df["quantity"] <= 0).sum())
+    df.loc[df["quantity"] < 0, "quantity"] = df.loc[df["quantity"] < 0, "quantity"].abs()
+    df.loc[df["quantity"] == 0, "quantity"] = 1
+    df["quantity"] = df["quantity"].astype(int)
+    add_log(log_rows, "Uploaded CSV: Non-positive quantity", "Converted negative quantities via abs() and zeros to 1.", bad_qty)
+
+    if "unit_price" not in df.columns:
+        df["unit_price"] = 100.0
+    df["unit_price"] = pd.to_numeric(df["unit_price"], errors="coerce")
+    median_price = float(df["unit_price"][df["unit_price"] > 0].median()) if (df["unit_price"] > 0).any() else 100.0
+    bad_price = int((df["unit_price"].isna() | (df["unit_price"] <= 0)).sum())
+    df.loc[df["unit_price"].isna() | (df["unit_price"] <= 0), "unit_price"] = median_price
+    df["unit_price"] = df["unit_price"].round(2)
+    add_log(log_rows, "Uploaded CSV: Missing or non-positive unit_price", "Replaced missing/non-positive prices with positive median unit_price.", bad_price)
+
+    if "discount_pct" not in df.columns:
+        df["discount_pct"] = 0.0
+    df["discount_pct"] = pd.to_numeric(df["discount_pct"], errors="coerce").fillna(0.0)
+    bad_disc = int(((df["discount_pct"] < 0) | (df["discount_pct"] > 0.80)).sum())
+    df.loc[df["discount_pct"] < 0, "discount_pct"] = 0.0
+    df.loc[df["discount_pct"] > 0.80, "discount_pct"] = (df.loc[df["discount_pct"] > 0.80, "discount_pct"] / 100.0).clip(upper=0.80)
+    df["discount_pct"] = df["discount_pct"].round(2)
+    add_log(log_rows, "Uploaded CSV: Out-of-range discount_pct", "Clamped/rescaled discount_pct within [0.00, 0.80].", bad_disc)
+
+    expected_total = (df["quantity"] * df["unit_price"] * (1.0 - df["discount_pct"])).round(2)
+    if "total_amount" not in df.columns:
+        df["total_amount"] = expected_total
+        add_log(log_rows, "Uploaded CSV: Missing total_amount", "Computed total_amount from quantity * unit_price * (1 - discount_pct).", len(df))
+    else:
+        df["total_amount"] = pd.to_numeric(df["total_amount"], errors="coerce")
+        mismatch = int((df["total_amount"].isna() | ((df["total_amount"] - expected_total).abs() > 0.02)).sum())
+        df["total_amount"] = expected_total
+        add_log(log_rows, "Uploaded CSV: Missing or mismatched total_amount", "Recomputed total_amount cleanly.", mismatch)
+
+    # Optional categorical defaults for dashboard compatibility
+    for col, default in [
+        ("region", "General"),
+        ("category", "General"),
+        ("subcategory", "General"),
+        ("brand", "General"),
+        ("segment", "Consumer"),
+        ("city", "Unknown"),
+        ("product_name", "Item"),
+    ]:
+        if col not in df.columns:
+            df[col] = default
+        else:
+            df[col] = df[col].fillna(default).astype(str).str.strip().str.title()
+
+    if "unit_cost" not in df.columns:
+        df["unit_cost"] = (df["unit_price"] * 0.65).round(2)
+    else:
+        df["unit_cost"] = pd.to_numeric(df["unit_cost"], errors="coerce").fillna(df["unit_price"] * 0.65).abs().round(2)
+
+    if "is_returned" not in df.columns:
+        df["is_returned"] = 0
+    else:
+        df["is_returned"] = pd.to_numeric(df["is_returned"], errors="coerce").fillna(0).astype(int).clip(0, 1)
+
+    if "return_reason" not in df.columns:
+        df["return_reason"] = ""
+    else:
+        df["return_reason"] = df["return_reason"].fillna("").astype(str).str.strip().str.title()
+
+    return df, pd.DataFrame(log_rows, columns=["issue", "rule_applied", "rows_affected"])
+
+
 def main() -> None:
     CLEAN_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    log_rows: list[dict] = []
 
     raw_products = pd.read_csv(RAW_DIR / "products.csv")
     raw_customers = pd.read_csv(RAW_DIR / "customers.csv")
     raw_sales = pd.read_csv(RAW_DIR / "sales.csv")
 
-    products_clean = clean_products(raw_products, log_rows)
-    customers_clean = clean_customers(raw_customers, log_rows)
-    sales_clean = clean_sales(raw_sales, products_clean, log_rows)
+    products_clean, customers_clean, sales_clean, log_df = clean_all_tables(
+        raw_products, raw_customers, raw_sales
+    )
 
     products_clean.to_csv(CLEAN_DIR / "products.csv", index=False)
     customers_clean.to_csv(CLEAN_DIR / "customers.csv", index=False)
     sales_clean.to_csv(CLEAN_DIR / "sales.csv", index=False)
-
-    log_df = pd.DataFrame(log_rows, columns=["issue", "rule_applied", "rows_affected"])
     log_df.to_csv(REPORTS_DIR / "data_quality_log.csv", index=False)
 
     print("Data cleaning completed:")
